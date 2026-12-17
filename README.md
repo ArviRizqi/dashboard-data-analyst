@@ -19,7 +19,7 @@ Dashboard ini membantu pemilik bisnis atau tim manajemen menjawab **7 pertanyaan
 7. **💡 Rekomendasi & Evaluasi Data**: Apa langkah strategis berikutnya yang harus diambil, serta seberapa akurat data yang dimiliki?
 
 ### 🌟 Fitur Utama untuk Pengguna
-- **Multi-Perusahaan**: Beralih antar profil perusahaan (misalnya *Gayanara*, *Gayanari*) dengan mudah dari menu samping (sidebar).
+- **Multi-Perusahaan**: Beralih antara dashboard *Gayanara* dan *Datalaju* dari menu samping (sidebar).
 - **Filter Interaktif**: Saring data berdasarkan tahun, wilayah provinsi, jasa kurir, hingga metode pembayaran secara instan tanpa perlu memuat ulang halaman.
 - **Tampilan Fleksibel**:
   - *Mode Grafik & Tabel*: Semua grafik statistik dapat diubah menjadi tabel angka jika ingin melihat data detail.
@@ -75,3 +75,41 @@ Aplikasi ini dibangun menggunakan kombinasi teknologi modern yang cepat dan efis
 ---
 
 > ℹ️ **Catatan**: Seluruh nama perusahaan, transaksi, dan data pelanggan dalam proyek ini bersifat **fiktif** dan dibuat khusus untuk keperluan demonstrasi portofolio.
+## Portofolio publik dan akses admin
+
+### Standar dashboard portofolio
+
+Untuk setiap tab analisis baru, pakai komponen `DecisionSummary` sebelum KPI dan grafik:
+**Pertanyaan utama**, **Jawaban singkat** berdasarkan metrik dan cakupan filter, serta
+**Yang perlu diperhatikan** untuk risiko keputusan atau batas data.
+Tampilkan nominal besar dengan satuan `jt` dan `M`; ekspor CSV tetap berisi nilai mentah.
+
+### Adyaraksa HR (People Analytics)
+
+Impor dengan `npm run seed:adyaraksa --prefix server` dari root proyek. Berkas sumber
+berada di `datasets/adyaraksa-hr/hr_dataset.json` (atau path setelah `--`). Impor
+hanya memperbarui snapshot Adyaraksa. Dashboard publik menampilkan agregat, tanpa
+nama, email, tanggal lahir, catatan atau gaji individu. Kelompok kurang dari lima
+karyawan tidak ditampilkan. Buka `/adyaraksa-hr/ringkasan` atau pilih **Adyaraksa HR**
+dari sidebar.
+
+### Datalaju (SaaS B2B)
+
+Impor snapshot dengan `npm run seed:datalaju --prefix server` dari root proyek. Perintah
+membaca `datasets/datalaju/dataset.json` (atau path yang diberikan setelah `--`) dan
+mengganti hanya snapshot Datalaju di koleksi `portfolio_datalaju_snapshots`. Dataset
+sumber tidak ikut Git. Nama dan email pengguna tidak ikut diimpor. Buka
+`/datalaju/ringkasan` atau pilih **Datalaju** dari sidebar. Gayanara tetap halaman awal.
+
+- Halaman utama langsung membuka Gayanara. Dashboard lain yang sudah diterbitkan tersedia di
+  `/contoh`. Tidak ada unggah publik.
+- Untuk menerbitkan contoh, isi `ADMIN_KEY` dengan kunci acak yang panjang di lingkungan server
+  (atau di `server/.env` untuk lokal). Buka `/admin`, masukkan kunci, pilih model, dan unggah CSV atau JSON.
+  Sheet dan kolom dipilih otomatis. Pratinjau tidak disimpan; beri judul dan pilih Terbitkan untuk menyimpannya.
+  Gunakan HTTPS di hosting. Jangan masukkan kunci ke konfigurasi Vite.
+- Dashboard terbit menampilkan agregat, termasuk label kategori. Periksa label sebelum menerbitkan;
+  berkas sumber tidak dikirim ke endpoint publik.
+- API perusahaan lama selalu menolak penulisan tanpa kunci admin; `READ_ONLY=true` memblokir
+  seluruh penulisan di API lama. Jika kunci kosong, pratinjau admin dan penerbitan dinonaktifkan.
+- Cakupan awal: Umum, SaaS, dan Restoran, satu sheet terpilih untuk perhitungan. Grafik memakai
+  angka tanpa pemisah ribuan dan tanggal ISO. Ringkasan SaaS belum menghitung churn atau retensi.

@@ -1,24 +1,10 @@
 import { useState } from 'react';
 import { Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { DashboardUpload, Examples } from './pages/DatasetExamples.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import CompanyDashboard from './CompanyDashboard.jsx';
-import { useCompanies } from './lib/companies.jsx';
-
-function Home() {
-  const { list, error } = useCompanies();
-  if (list?.length) return <Navigate to={`/${list[0].slug}/ringkasan`} replace />;
-  return (
-    <div className="wrap">
-      <div className="empty">
-        <h2>{error ? 'Server tidak terjangkau' : list ? 'Belum ada perusahaan' : 'Memuat…'}</h2>
-        <p>
-          {error ||
-            (list && 'Jalankan "npm run seed" di folder proyek, atau tambahkan perusahaan lewat sidebar.')}
-        </p>
-      </div>
-    </div>
-  );
-}
+import DatalajuDashboard from './pages/DatalajuDashboard.jsx';
+import AdyaraksaDashboard from './pages/AdyaraksaDashboard.jsx';
 
 export default function App() {
   const [menu, setMenu] = useState(false);
@@ -31,7 +17,13 @@ export default function App() {
       <Sidebar open={menu} onClose={() => setMenu(false)} />
       <div className="content">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Navigate to="/gayanara/ringkasan" replace />} />
+          <Route path="/coba" element={<Navigate to="/" replace />} />
+          <Route path="/admin" element={<DashboardUpload />} />
+          <Route path="/contoh" element={<Examples />} />
+          <Route path="/contoh/:id" element={<Examples />} />
+          <Route path="/datalaju/:page" element={<DatalajuDashboard />} />
+          <Route path="/adyaraksa-hr/:page" element={<AdyaraksaDashboard />} />
           <Route path="/:slug" element={<RedirectToSummary />} />
           <Route path="/:slug/:page" element={<CompanyDashboard />} />
         </Routes>

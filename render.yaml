@@ -10,3 +10,5 @@ services:
         sync: false        # isi manual di dashboard Render (connection string Atlas)
       - key: READ_ONLY
         value: "true"      # pengunjung hanya bisa melihat, tidak bisa mengubah data
+      - key: ADMIN_KEY
+        sync: false

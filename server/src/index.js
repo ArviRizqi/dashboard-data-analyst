@@ -1,17 +1,19 @@
 import { config } from './config.js';
 import { connectDb } from './db.js';
 import { createApp } from './app.js';
+import mongoose from 'mongoose';
 
-try {
-  await connectDb();
-  console.log(`MongoDB terhubung: ${config.mongoUri}`);
-} catch (err) {
-  console.error(`Tidak bisa terhubung ke MongoDB (${config.mongoUri}).`);
-  console.error(err.message);
-  console.error('Jalankan MongoDB lebih dulu, mis. "docker compose up -d", atau ubah MONGODB_URI di server/.env.');
-  process.exit(1);
+async function connectWithRetry() {
+  try {
+    await connectDb();
+    console.log('MongoDB terhubung.');
+  } catch {
+    console.error('MongoDB belum terhubung. Koneksi akan dicoba ulang.');
+    setTimeout(connectWithRetry, 10_000).unref();
+  }
 }
 
-createApp().listen(config.port, () => {
+createApp({ databaseReady: () => mongoose.connection.readyState === 1 }).listen(config.port, () => {
   console.log(`API berjalan di http://localhost:${config.port}`);
+  void connectWithRetry();
 });

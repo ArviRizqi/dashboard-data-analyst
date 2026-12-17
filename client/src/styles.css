@@ -190,3 +190,9 @@ footer { margin-top: 28px; font-size: 12px; color: var(--mute); max-width: 100ch
   .import-inline { align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .side { transition: none; } }
+
+.dataset-form { display: grid; gap: .8rem; margin-block: 1rem 1.5rem; max-width: 34rem; }
+.dataset-form label { display: grid; gap: .35rem; }
+.dataset-form input, .dataset-form select { max-width: 100%; padding: .45rem; }
+.dataset-form button { justify-self: start; }
+.answer .decision-concern { margin-top: .55rem; }

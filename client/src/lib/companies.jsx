@@ -7,7 +7,7 @@ export const useCompanies = () => useContext(CompaniesContext);
 /** Daftar perusahaan untuk sidebar. `refresh` dipanggil setelah menambah perusahaan atau impor data. */
 export function CompaniesProvider({ children }) {
   const [state, setState] = useState({ list: null, error: '' });
-  const [readOnly, setReadOnly] = useState(false);
+  const [readOnly, setReadOnly] = useState(true);
 
   const refresh = useCallback(async () => {
     try {

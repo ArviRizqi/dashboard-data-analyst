@@ -26,6 +26,20 @@ const json = (method, data) => ({
 });
 
 export const api = {
+  datalaju: (filters, signal) => request('/api/saas?' + new URLSearchParams(filters), { signal }),
+  adyaraksa: (filters, signal) => request('/api/hr?' + new URLSearchParams(filters), { signal }),
+  examples: (id) => request(id ? '/api/examples/' + encodeURIComponent(id) : '/api/examples'),
+  adminAccess: (key) => request('/api/examples/admin-access', { headers: { Authorization: 'Bearer ' + key } }),
+  previewExample: (data, key) => {
+    const options = json('POST', data);
+    options.headers.Authorization = 'Bearer ' + key;
+    return request('/api/examples/preview', options);
+  },
+  publishExample: (data, key) => {
+    const options = json('POST', data);
+    options.headers.Authorization = 'Bearer ' + key;
+    return request('/api/examples', options);
+  },
   config: () => request('/api/config'),
   companies: () => request('/api/companies'),
   company: (slug) => request(`/api/companies/${encodeURIComponent(slug)}`),

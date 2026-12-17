@@ -8,6 +8,8 @@
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "seed": "node src/scripts/seed.js",
+    "seed:datalaju": "node src/scripts/seed-datalaju.js",
+    "seed:adyaraksa": "node src/scripts/seed-adyaraksa.js",
     "test": "node --test \"test/*.test.js\""
   },
   "engines": {

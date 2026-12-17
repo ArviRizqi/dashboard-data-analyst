@@ -4,6 +4,7 @@ import { api } from '../lib/api.js';
 import { useCompanies } from '../lib/companies.jsx';
 import { useTheme } from '../lib/theme.jsx';
 import { nf } from '../lib/format.js';
+import { PAGE_KEYS } from '../CompanyDashboard.jsx';
 
 const THEMES = [
   ['auto', 'Otomatis'],
@@ -67,15 +68,15 @@ export default function Sidebar({ open, onClose }) {
   const { mode, setMode } = useTheme();
   const navigate = useNavigate();
   const match = useMatch('/:slug/:page');
-  const page = match?.params.page || 'ringkasan';
+  const page = PAGE_KEYS.includes(match?.params.page) ? match.params.page : 'ringkasan';
 
   return (
     <aside className={`side ${open ? 'open' : ''}`} aria-label="Perusahaan">
       <div className="side-top">
         <div className="side-logo" aria-hidden="true">▤</div>
         <div>
-          <div className="side-title">Dashboard</div>
-          <div className="side-sub">Kinerja penjualan</div>
+          <div className="side-title">Portofolio</div>
+          <div className="side-sub">Dashboard bisnis</div>
         </div>
       </div>
 
@@ -87,7 +88,7 @@ export default function Sidebar({ open, onClose }) {
             {error} <button onClick={refresh}>Coba lagi</button>
           </div>
         )}
-        {list?.map((c) => (
+        {list?.filter((c) => c.slug !== 'gayanari').map((c) => (
           <NavLink
             key={c.slug}
             to={`/${c.slug}/${page}`}
@@ -101,6 +102,28 @@ export default function Sidebar({ open, onClose }) {
             </span>
           </NavLink>
         ))}
+      </nav>
+
+      <div className="side-label">SaaS</div>
+      <nav className="side-list" aria-label="Dashboard SaaS">
+        <NavLink to="/datalaju/ringkasan" className="side-item" onClick={onClose}>
+          <span className="side-av">DL</span>
+          <span className="side-txt">
+            <span className="side-name">Datalaju</span>
+            <span className="side-meta">Langganan &amp; penggunaan</span>
+          </span>
+        </NavLink>
+      </nav>
+
+      <div className="side-label">People Analytics</div>
+      <nav className="side-list" aria-label="Dashboard HR">
+        <NavLink to="/adyaraksa-hr/ringkasan" className="side-item" onClick={onClose}>
+          <span className="side-av">AH</span>
+          <span className="side-txt">
+            <span className="side-name">Adyaraksa HR</span>
+            <span className="side-meta">Tenaga kerja &amp; kompensasi</span>
+          </span>
+        </NavLink>
       </nav>
 
       {!readOnly && (

@@ -2,9 +2,9 @@
  * Seed / impor data.
  *
  *   npm run seed
- *       Membuat perusahaan bawaan (Gayanara + Gayanari) dan mengimpor dataset Gayanara.
+ *       Membuat Gayanara dan mengimpor datasetnya.
  *
- *   npm run seed -- --company gayanari --file ./data_gayanari.json [--name "Gayanari"]
+ *   npm run seed -- --company perusahaan-baru --file ./data_baru.json [--name "Perusahaan Baru"]
  *       Mengimpor berkas JSON (skema sama dengan gayanara_data_bersih.json) ke satu perusahaan.
  *       Perusahaan dibuat bila belum ada; datanya diganti seluruhnya bila sudah ada.
  */
@@ -28,12 +28,6 @@ const DEFAULT_COMPANIES = [
     color: '#2a78d6',
     data: path.join(seedDir, 'data/gayanara_data_bersih.json'),
     insights: path.join(seedDir, 'gayanara.insights.json'),
-  },
-  {
-    slug: 'gayanari',
-    name: 'Gayanari',
-    tagline: 'Dashboard kinerja penjualan fashion',
-    color: '#eb6834',
   },
 ];
 
